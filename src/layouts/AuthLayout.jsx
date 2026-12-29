@@ -20,10 +20,10 @@ export default function AuthLayout({ children, heading, subheading }) {
         <div className="relative z-10 max-w-md space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Your Personal AI Career Companion</span>
+            <span>CareerAI</span>
           </div>
           <h1 className="text-4xl font-extrabold text-white tracking-tight leading-[1.15]">
-            {heading || 'Build Your Career. Not Just Your Resume.'}
+            {heading || 'Build Your Resume. Discover Your Potential. Get Career-Ready.'}
           </h1>
           <p className="text-white/85 text-sm leading-relaxed">
             {subheading ||

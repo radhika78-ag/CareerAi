@@ -8,7 +8,7 @@ export const siteFaqs = [
     a: 'Never. The Gemini backend prompt strictly forbids inventing degrees, companies, metrics, certificates, or experience that you did not provide.',
   },
   {
-    q: 'Who is AI Resume & Career Coach built for?',
+    q: 'Who is CareerAI built for?',
     a: 'It is designed primarily for college students, freshers, and early-career job seekers preparing for campus placements, internships, and software/tech roles.',
   },
   {

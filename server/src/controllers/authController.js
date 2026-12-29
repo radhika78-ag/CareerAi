@@ -69,6 +69,10 @@ export async function signup(req, res, next) {
       db.exec('COMMIT;');
     } catch (txErr) {
       db.exec('ROLLBACK;');
+      const msg = String(txErr?.message || '');
+      if (msg.includes('UNIQUE constraint failed') && msg.includes('users.email')) {
+        return next(new AppError(409, 'An account with this email already exists.'));
+      }
       throw txErr;
     }
 

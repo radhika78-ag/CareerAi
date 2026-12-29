@@ -38,7 +38,7 @@ function ProtectedRoute({ children }) {
       <div className="min-h-screen bg-brand-blush flex items-center justify-center p-6">
         <div className="flex flex-col items-center gap-3 text-center">
           <div className="w-10 h-10 rounded-full border-[3px] border-brand-soft border-t-brand-primary animate-spin" />
-          <p className="text-xs font-semibold text-brand-deep">Checking your session...</p>
+          <p className="text-xs font-semibold text-brand-deep">Loading CareerAI workspace...</p>
         </div>
       </div>
     );

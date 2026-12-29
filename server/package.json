@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Express + SQLite backend for AI Resume & Career Coach (Phase 2)",
+  "description": "Express + SQLite backend for CareerAI",
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",

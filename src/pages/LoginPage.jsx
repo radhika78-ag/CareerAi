@@ -48,8 +48,8 @@ export default function LoginPage() {
 
   return (
     <AuthLayout
-      heading="Welcome back to your career workspace."
-      subheading="Pick up right where you left off — review your resume score, roadmap progress, and upcoming interviews."
+      heading="Welcome back to CareerAI."
+      subheading="Build Your Resume. Discover Your Potential. Get Career-Ready. Pick up right where you left off in your career workspace."
     >
       <div className="space-y-6">
         <div>
@@ -144,7 +144,7 @@ export default function LoginPage() {
         </form>
 
         <div className="pt-2 border-t border-brand-border text-center text-xs text-brand-muted">
-          New to AI Resume &amp; Career Coach?{' '}
+          New to CareerAI?{' '}
           <Link to="/signup" className="font-bold text-brand-deep hover:text-brand-primary">
             Create an account
           </Link>

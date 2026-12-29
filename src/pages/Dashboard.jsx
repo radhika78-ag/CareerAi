@@ -92,7 +92,7 @@ export default function Dashboard() {
             {greeting}, {firstName}!
           </h1>
           <p className="text-sm text-brand-muted mt-1">
-            Welcome back! Let&apos;s take another step towards your dream career.
+            Welcome back to CareerAI! Let&apos;s take another step towards your dream career.
           </p>
         </div>
         {user.targetCareer && (

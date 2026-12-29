@@ -14,6 +14,7 @@ const testDbPath = path.join(tmpDir, 'test.db');
 // Override config paths explicitly because ES module imports evaluate env.js before this file body runs
 config.dbPath = testDbPath;
 config.resumeStorageDir = path.join(tmpDir, 'resumes');
+config.tempUploadDir = path.join(tmpDir, 'temp-uploads');
 config.nodeEnv = 'test';
 
 function extractCookie(response) {
@@ -137,6 +138,28 @@ async function runTests() {
         }),
       });
       assert.equal(res.status, 409);
+    });
+
+    await test('POST /api/auth/signup handles concurrent duplicate requests cleanly (201 + 409, no 500)', async () => {
+      const payload = JSON.stringify({
+        fullName: 'Concurrent Signup',
+        email: 'concurrent.test@example.com',
+        password: 'ConcurrentPassword1!',
+      });
+      const [r1, r2] = await Promise.all([
+        fetch(`${baseUrl}/api/auth/signup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+        }),
+        fetch(`${baseUrl}/api/auth/signup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+        }),
+      ]);
+      const statuses = [r1.status, r2.status].sort((a, b) => a - b);
+      assert.deepEqual(statuses, [201, 409]);
     });
 
     await test('GET /api/auth/me returns authenticated User A', async () => {
@@ -832,10 +855,13 @@ async function runTests() {
         assert.ok(!seenPrompts[0].includes('arbitrary-name-1.pdf'));
         assert.ok(!seenPrompts[1].includes('totally-different-filename.docx'));
 
-        // Verify temp directory is clean (no leaked uploaded files)
-        const uploadTmp = path.join(os.tmpdir(), 'arcc-resume-uploads');
-        if (fs.existsSync(uploadTmp)) {
-          assert.equal(fs.readdirSync(uploadTmp).length, 0, 'Temp upload files must be cleaned up');
+        // Verify isolated test temp directory is clean (no leaked uploaded files)
+        if (fs.existsSync(config.tempUploadDir)) {
+          assert.equal(
+            fs.readdirSync(config.tempUploadDir).length,
+            0,
+            'Temp upload files must be cleaned up'
+          );
         }
 
         // Cross-user isolation checks
@@ -911,10 +937,13 @@ async function runTests() {
       const v1DiskPath = path.join(config.resumeStorageDir, `user-${userIdRow.user_id}`, v1StoredRow.stored_filename);
       assert.ok(fs.existsSync(v1DiskPath), 'Private resume file must persist on disk');
 
-      // Temp upload dir must be clean
-      const uploadTmp = path.join(os.tmpdir(), 'arcc-resume-uploads');
-      if (fs.existsSync(uploadTmp)) {
-        assert.equal(fs.readdirSync(uploadTmp).length, 0, 'Temp upload files must be cleaned up');
+      // Isolated test temp upload dir must be clean
+      if (fs.existsSync(config.tempUploadDir)) {
+        assert.equal(
+          fs.readdirSync(config.tempUploadDir).length,
+          0,
+          'Temp upload files must be cleaned up'
+        );
       }
 
       // 4. Preview & rename
@@ -1500,9 +1529,16 @@ async function runTests() {
 
     console.log(`\nALL ${passed} BACKEND API TESTS PASSED.`);
   } finally {
-    server.close();
+    await new Promise((resolve) => {
+      server.closeAllConnections?.();
+      server.close(() => resolve());
+    });
     closeDb();
-    fs.rmSync(tmpDir, { recursive: true, force: true });
+    try {
+      fs.rmSync(tmpDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    } catch (rmErr) {
+      console.warn(`[Test Cleanup] Could not remove temp dir ${tmpDir}: ${rmErr.message}`);
+    }
   }
 }
 

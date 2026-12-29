@@ -16,18 +16,18 @@ export default function BrandLogo({ compact = false, light = false }) {
       {!compact && (
         <div className="leading-tight overflow-hidden">
           <div
-            className={`font-bold text-[14px] tracking-tight truncate ${
+            className={`font-extrabold text-[16px] tracking-tight truncate ${
               light ? 'text-white' : 'text-brand-plum'
             }`}
           >
-            AI Resume &amp;
+            Career<span className={light ? 'text-[#F5B8CC]' : 'text-brand-primary'}>AI</span>
           </div>
           <div
-            className={`font-semibold text-[11px] tracking-wide truncate ${
-              light ? 'text-white/85' : 'text-brand-primary'
+            className={`font-medium text-[10px] tracking-wide truncate ${
+              light ? 'text-white/80' : 'text-brand-muted'
             }`}
           >
-            Career Coach
+            Career-Ready Platform
           </div>
         </div>
       )}

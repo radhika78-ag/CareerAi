@@ -71,8 +71,8 @@ export default function SignupPage() {
 
   return (
     <AuthLayout
-      heading="Start building your career story with clarity."
-      subheading="Create your student or fresher workspace to build resumes, spot missing skills, and plan your target role."
+      heading="Build Your Resume. Discover Your Potential. Get Career-Ready."
+      subheading="Create your private CareerAI workspace to build resumes, spot missing skills, and plan your target role."
     >
       <div className="space-y-5">
         <div>

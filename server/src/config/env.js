@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,6 +27,12 @@ const resolvedStorageDir = process.env.RESUME_STORAGE_DIR
     : path.resolve(SERVER_ROOT, process.env.RESUME_STORAGE_DIR)
   : path.join(SERVER_ROOT, 'storage', 'resumes');
 
+const resolvedTempUploadDir = process.env.TEMP_UPLOAD_DIR
+  ? path.isAbsolute(process.env.TEMP_UPLOAD_DIR)
+    ? process.env.TEMP_UPLOAD_DIR
+    : path.resolve(SERVER_ROOT, process.env.TEMP_UPLOAD_DIR)
+  : path.join(os.tmpdir(), 'arcc-resume-uploads');
+
 const primaryGeminiModel = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
 const fallbackGeminiModels = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-3.1-flash-lite')
   .split(',')
@@ -39,6 +46,7 @@ export const config = {
   clientOrigins: parseOrigins(process.env.CLIENT_ORIGIN),
   dbPath: resolvedDbPath,
   resumeStorageDir: resolvedStorageDir,
+  tempUploadDir: resolvedTempUploadDir,
   sessionCookieName: process.env.SESSION_COOKIE_NAME || 'arcc_session',
   sessionTtlDays: Math.max(1, Number.parseInt(process.env.SESSION_TTL_DAYS || '7', 10)),
   geminiApiKey: (process.env.GEMINI_API_KEY || '').trim(),

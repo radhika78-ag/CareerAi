@@ -174,19 +174,20 @@ export default function LandingPage() {
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-soft shadow-soft text-[11px] font-bold tracking-[0.08em] text-brand-deep uppercase">
               <Sparkles className="w-3.5 h-3.5 text-brand-primary" />
-              Your Personal AI Career Companion
+              CareerAI · Build Your Resume. Discover Your Potential.
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brand-plum tracking-[-0.03em] leading-[1.08]">
-              Build Your Career.{' '}
+              Build Your Resume.{' '}
               <span className="bg-pink-gradient bg-clip-text text-transparent">
-                Not Just Your Resume.
+                Get Career-Ready.
               </span>
             </h1>
 
             <p className="text-base sm:text-lg text-brand-muted max-w-xl leading-relaxed">
-              Create standout resumes, discover career opportunities, identify skill gaps and prepare
-              for your dream job with your personal AI career coach.
+              Build Your Resume. Discover Your Potential. Get Career-Ready. Create standout resumes,
+              discover career opportunities, identify skill gaps and prepare for your dream job with
+              CareerAI.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -317,7 +318,7 @@ export default function LandingPage() {
           <div className="lg:col-span-7 space-y-4">
             <p className="text-brand-muted leading-relaxed">
               Most students juggle a resume doc in one tab, scattered job links in a spreadsheet,
-              random DSA lists, and interview notes in another app. AI Resume &amp; Career Coach brings
+              random DSA lists, and interview notes in another app. CareerAI brings
               the entire job-readiness journey into one structured, encouraging workspace built around
               honest progress.
             </p>
@@ -631,7 +632,7 @@ export default function LandingPage() {
             <Link to="/help" className="hover:text-brand-primary">Help &amp; Support</Link>
           </div>
           <div className="text-xs text-brand-muted">
-            © 2026 AI Resume &amp; Career Coach · Frontend Demo
+            © 2026 CareerAI · Build Your Resume. Discover Your Potential. Get Career-Ready.
           </div>
         </div>
       </footer>

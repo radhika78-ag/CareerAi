@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import multer from 'multer';
+import { config } from '../config/env.js';
 import {
   listLibrary,
   getActiveResume,
@@ -20,13 +20,11 @@ import { MAX_RESUME_FILE_SIZE_BYTES } from '../services/resumeParserService.js';
 
 const router = Router();
 
-const TEMP_UPLOAD_DIR = path.join(os.tmpdir(), 'arcc-resume-uploads');
-fs.mkdirSync(TEMP_UPLOAD_DIR, { recursive: true });
-
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
-    fs.mkdirSync(TEMP_UPLOAD_DIR, { recursive: true });
-    cb(null, TEMP_UPLOAD_DIR);
+    const dir = config.tempUploadDir;
+    fs.mkdirSync(dir, { recursive: true });
+    cb(null, dir);
   },
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname || '').toLowerCase();

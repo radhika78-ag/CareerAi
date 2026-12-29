@@ -27,7 +27,7 @@ export default function HelpSupport() {
       <PageHeader
         label="Account"
         title="Help & Support"
-        description="Quick guides, frequently asked questions, and tips for getting the most out of AI Resume & Career Coach."
+        description="Quick guides, frequently asked questions, and tips for getting the most out of CareerAI."
       />
 
       <div className="grid md:grid-cols-3 gap-5">
