@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node scripts/check-port.mjs && concurrently --kill-others-on-fail --names \"BACKEND,FRONTEND\" --prefix-colors \"magenta,cyan\" \"npm run server:dev\" \"node scripts/wait-for-backend.mjs\"",
     "dev:web": "vite",
+    "start": "node server/src/server.js",
     "server": "npm --prefix server run start",
     "server:dev": "npm --prefix server run dev",
     "server:db:init": "npm --prefix server run db:init",

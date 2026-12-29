@@ -47,6 +47,7 @@ export const config = {
   dbPath: resolvedDbPath,
   resumeStorageDir: resolvedStorageDir,
   tempUploadDir: resolvedTempUploadDir,
+  clientDistDir: path.resolve(SERVER_ROOT, '../dist'),
   sessionCookieName: process.env.SESSION_COOKIE_NAME || 'arcc_session',
   sessionTtlDays: Math.max(1, Number.parseInt(process.env.SESSION_TTL_DAYS || '7', 10)),
   geminiApiKey: (process.env.GEMINI_API_KEY || '').trim(),
